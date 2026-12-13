@@ -794,7 +794,7 @@ document.getElementById('yr').textContent=new Date().getFullYear();
 /* Enquiry form: validate, send to vsevents84@gmail.com, then show the thank-you panel */
 (function(){
   var form=document.getElementById('enq'), chips=document.getElementById('chips');
-  var EMAIL='vsevents84@gmail.com';
+  var ACCESS_KEY='80d03263-aff8-469c-b65b-6f1ba35b293d'; /* key for vsevents84@gmail.com from web3forms.com */
   var box=document.createElement('div');
   box.id='formErr'; box.className='form-err'; box.setAttribute('role','alert'); box.hidden=true;
   form.querySelector('.fa').before(box);
@@ -850,16 +850,20 @@ document.getElementById('yr').textContent=new Date().getFullYear();
       return;
     }
     box.hidden=true;
+    if(ACCESS_KEY.indexOf('YOUR_')===0){
+      showError('<strong>Sorry, your enquiry could not be sent.</strong> Please try again, or WhatsApp us on 9342298937.');
+      return;
+    }
     var btn=form.querySelector('button[type="submit"]'), label=btn.textContent;
     btn.disabled=true; btn.textContent='Sending...';
     var payload={
-      _subject:'New VS EVENTS enquiry', _captcha:'false', _template:'table',
+      access_key:ACCESS_KEY, subject:'New VS EVENTS enquiry', from_name:'VS EVENTS website',
       name:val('name'), phone:val('phone'), event_type:val('event'),
       preferred_date:val('date'), venue_or_city:val('venue'), guest_count:val('guests'),
       services_needed:picked().join(', '), message:val('message')||'Not provided'
     };
     var ctrl=new AbortController(), timer=setTimeout(function(){ctrl.abort();},25000);
-    fetch('https://formsubmit.co/ajax/'+EMAIL,{
+    fetch('https://api.web3forms.com/submit',{
       method:'POST',
       headers:{'Content-Type':'application/json','Accept':'application/json'},
       body:JSON.stringify(payload),signal:ctrl.signal
