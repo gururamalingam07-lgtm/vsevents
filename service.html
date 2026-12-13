@@ -223,9 +223,9 @@ document.querySelectorAll('section.svc').forEach(sec=>{
   sec.querySelector('.enq').addEventListener('click',()=>{
     const name=decodeURIComponent(sec.dataset.name);
     let a=read();
-    a=a.includes(name)?a.filter(x=>x!==name):[...a,name];
+    if(!a.includes(name)) a.push(name);
     write(a);
-    document.querySelectorAll('section.svc').forEach(paint);
+    location.href='index.html#services';
   });
 });
 document.getElementById('yr').textContent=new Date().getFullYear();
